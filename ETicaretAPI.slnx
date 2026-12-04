@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/Core/">
+    <Project Path="../../../../../../Desktop/SoftProject/back/project/asp/ETicaretAPI/Core/ETicaretAPI.Application/ETicaretAPI.Application.csproj" />
+    <Project Path="../../../../../../Desktop/SoftProject/back/project/asp/ETicaretAPI/Core/ETicaretAPI.Domain/ETicaretAPI.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="../../../../../../Desktop/SoftProject/back/project/asp/ETicaretAPI/Infrastructure/ETicaretAPI.Infrastructure/ETicaretAPI.Infrastructure.csproj" />
+    <Project Path="../../../../../../Desktop/SoftProject/back/project/asp/ETicaretAPI/Infrastructure/ETicaretAPI.Persistence/ETicaretAPI.Persistence.csproj" />
+  </Folder>
+  <Folder Name="/Presentation/">
+    <Project Path="../../../../../../Desktop/SoftProject/back/project/asp/ETicaretAPI/Presentation/ETicaretAPI.API/ETicaretAPI.API.csproj" />
+  </Folder>
+</Solution>
