@@ -1,11 +1,18 @@
 using ETicaretAPI.Application.Validators.Products;
+using ETicaretAPI.Infrastructure;
 using ETicaretAPI.Infrastructure.Filters;
+using ETicaretAPI.Infrastructure.Services.Storage.Azure;
+using ETicaretAPI.Infrastructure.Services.Storage.Local;
 using ETicaretAPI.Persistence;
 using FluentValidation.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddPersistenceServices(builder.Configuration); // Add this line to register the persistence services
+builder.Services.AddInfrastructureServices(); // Add this line to register the infrastructure services
+//builder.Services.AddStorage<LocalStorage>();// Add this line to register the local storage service
+builder.Services.AddStorage<AzureStorage>();// Add this line to register the Azure storage service
+
 builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(builder =>
@@ -34,6 +41,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+app.UseStaticFiles(); // Enable serving static files
 
 app.UseCors(); // Enable CORS
 
