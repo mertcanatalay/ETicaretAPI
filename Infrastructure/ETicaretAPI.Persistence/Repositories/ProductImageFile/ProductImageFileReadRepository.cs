@@ -13,6 +13,5 @@ namespace ETicaretAPI.Persistence.Repositories.ProductImageFile
         public ProductImageFileReadRepository(ETicaretAPIDbContext context) : base(context)
         {
         }
-    {
     }
 }

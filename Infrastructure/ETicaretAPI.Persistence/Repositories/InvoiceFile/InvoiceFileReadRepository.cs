@@ -13,6 +13,5 @@ namespace ETicaretAPI.Persistence.Repositories.InvoiceFile
         public InvoiceFileReadRepository(ETicaretAPIDbContext context) : base(context)
         {
         }
-    {
     }
 }

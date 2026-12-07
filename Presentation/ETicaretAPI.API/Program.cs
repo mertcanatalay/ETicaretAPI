@@ -1,3 +1,4 @@
+using ETicaretAPI.Application;
 using ETicaretAPI.Application.Validators.Products;
 using ETicaretAPI.Infrastructure;
 using ETicaretAPI.Infrastructure.Filters;
@@ -10,6 +11,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddPersistenceServices(builder.Configuration); // Add this line to register the persistence services
 builder.Services.AddInfrastructureServices(); // Add this line to register the infrastructure services
+builder.Services.AddApplicationServices();
 //builder.Services.AddStorage<LocalStorage>();// Add this line to register the local storage service
 builder.Services.AddStorage<AzureStorage>();// Add this line to register the Azure storage service
 
