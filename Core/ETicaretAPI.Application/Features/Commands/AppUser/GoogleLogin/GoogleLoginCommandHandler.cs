@@ -1,4 +1,4 @@
-﻿using Google.Apis.Auth;
+﻿using ETicaretAPI.Application.Abstractions.Services;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 using System;
@@ -11,30 +11,20 @@ namespace ETicaretAPI.Application.Features.Commands.AppUser.GoogleLogin
 {
     public class GoogleLoginCommandHandler : IRequestHandler<GoogleLoginCommandRequest, GoogleLoginCommandResponse>
     {
-        readonly UserManager<Domain.Entities.Identity.AppUser> _userManager;
+        readonly IAuthService _authService;
 
-        public GoogleLoginCommandHandler(UserManager<Domain.Entities.Identity.AppUser> userManager)
+        public GoogleLoginCommandHandler(IAuthService authService)
         {
-            _userManager = userManager;
+            _authService = authService;
         }
 
         public async Task<GoogleLoginCommandResponse> Handle(GoogleLoginCommandRequest request, CancellationToken cancellationToken)
         {
-            var settings = new GoogleJsonWebSignature.ValidationSettings()
+            var token = await _authService.GoogleLoginAsync(request.IdToken, 900);
+            return new()
             {
-                Audience = new List<string> { "BURAYA_CLIENT_ID_GELECEK" }
+                Token = token
             };
-
-            var payload = await GoogleJsonWebSignature.ValidateAsync(request.IdToken, settings);
-
-            var info = new UserLoginInfo(request.Provider, payload.Subject, request.Provider);
-
-            Domain.Entities.Identity.AppUser user = await _userManager.FindByLoginAsync(info.LoginProvider, info.ProviderKey);
-
-
-            //return await CreateUserExternalAsync(user, payload.Email, payload.Name, info, accessTokenLifeTime);
-            return new();
-
         }
 
     }

@@ -20,7 +20,7 @@ namespace ETicaretAPI.Infrastructure.Services.Token
         {
             _configuration = configuration;
         }
-        public Application.DTOs.Token CreateAccessToken(int second)//, AppUser appUser
+        public Application.DTOs.Token CreateAccessToken(int second, AppUser appUser)
         {
             Application.DTOs.Token token = new();
 
