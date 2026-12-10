@@ -12,7 +12,7 @@ namespace ETicaretAPI.Persistence
 {
     public class DesignTimeDbContextFactory : IDesignTimeDbContextFactory<ETicaretAPIDbContext>
     {
-        public ETicaretAPIDbContext CreateDbContext(string[] args)
+        public ETicaretAPIDbContext CreateDbContext(string[] args) // powershel için yazılmıştır 
         {
             ConfigurationManager configurationManager = new();
             configurationManager.SetBasePath(Path.Combine(Directory.GetCurrentDirectory(), "../../Presentation/ETicaretAPI.API"));
