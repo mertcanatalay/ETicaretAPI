@@ -7,6 +7,7 @@ using ETicaretAPI.Infrastructure.Filters;
 using ETicaretAPI.Infrastructure.Services.Storage.Azure;
 using ETicaretAPI.Infrastructure.Services.Storage.Local;
 using ETicaretAPI.Persistence;
+using ETicaretAPI.SignalR;
 using FluentValidation.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.HttpLogging;
@@ -25,16 +26,18 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddPersistenceServices(builder.Configuration); // Add this line to register the persistence services
 builder.Services.AddInfrastructureServices(); // Add this line to register the infrastructure services
 builder.Services.AddApplicationServices();
+builder.Services.AddSignalRServices();
 //builder.Services.AddStorage<LocalStorage>();// Add this line to register the local storage service
 builder.Services.AddStorage<AzureStorage>();// Add this line to register the Azure storage service
 
-builder.Services.AddCors(options =>
+builder.Services.AddCors(options => //Cors politikalarına takılmamak için
 {
     options.AddDefaultPolicy(builder =>
     {
-        builder.AllowAnyOrigin()
+        builder.WithOrigins("http://localhost:5173", "http://localhost:3000")
                .AllowAnyMethod()
-               .AllowAnyHeader();
+               .AllowAnyHeader()
+               .AllowCredentials();//signalr politikaası
     });
 }); // CORS politikası yazıldı
 
@@ -156,7 +159,8 @@ app.Use(async (context, next) => //loglamanın user bilgisi için midilware yaz�
     await next();
 });
 
-
 app.MapControllers();
+
+app.MapHubs(); // signalr için çağırıldı
 
 app.Run();
