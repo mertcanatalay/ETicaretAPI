@@ -62,6 +62,7 @@ namespace ETicaretAPI.Persistence
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<IExternalAuthentication, AuthService>();
             services.AddScoped<IInternalAuthentication, AuthService>();
+            services.AddScoped<IRoleService, RoleService>();
         }
     }
 }
